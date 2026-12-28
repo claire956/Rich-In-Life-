@@ -90,6 +90,7 @@ section{position:relative}
 .sec-head{max-width:680px;margin-bottom:56px}
 .sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800}
 .sec-head p{margin-top:20px;color:var(--ink-dim);font-size:1.02rem;font-weight:300}
+.sec-head p b{font-weight:600;color:var(--ice-100)}
 .gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* ---------- buttons ---------- */
 .btn{
@@ -133,7 +134,8 @@ header.nav{
    HERO — real photo
    ============================================================ */
 .hero{
-  position:relative;padding:64px 0 80px;text-align:center;overflow:hidden;
+  position:relative;display:flex;align-items:center;min-height:min(82vh,920px);
+  padding:36px 0;text-align:center;overflow:hidden;
   border-bottom:1px solid rgba(255,255,255,.07);
 }
 .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
@@ -144,27 +146,14 @@ header.nav{
 .hero-bg::after{
   content:"";position:absolute;inset:0;
   background:
-    radial-gradient(940px 560px at 50% 34%, rgba(4,16,43,.14), rgba(2,8,23,.5) 78%),
-    linear-gradient(180deg, rgba(2,8,23,.4) 0%, rgba(4,16,43,.3) 30%, rgba(4,16,43,.62) 58%, rgba(2,8,23,.94) 100%);
+    radial-gradient(52% 44% at 50% 60%, rgba(3,12,33,.72) 0%, rgba(3,12,33,.56) 50%, rgba(3,12,33,0) 100%),
+    radial-gradient(24% 40% at 50% 34%, rgba(3,12,33,.5) 0%, rgba(3,12,33,.32) 60%, rgba(3,12,33,0) 100%),
+    linear-gradient(180deg, rgba(3,12,33,.08) 0%, rgba(3,12,33,.12) 32%, rgba(3,12,33,.7) 68%, rgba(2,8,23,.97) 100%);
 }
 .hero .wrap{position:relative;z-index:2}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:9px 20px 9px 12px;border-radius:100px;
-  background:rgba(4,16,43,.5);border:1px solid var(--hair);backdrop-filter:blur(14px);
-  font-size:.74rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--ink-dim);margin:46px auto 0;
-}
-.pulse{width:7px;height:7px;border-radius:50%;background:var(--gold-400);box-shadow:0 0 0 0 rgba(233,194,126,.7);animation:pulse 2.4s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 11px rgba(233,194,126,0)}100%{box-shadow:0 0 0 0 rgba(233,194,126,0)}}
 /* --- logo lockup --- */
-.lockup{position:relative;display:block;width:fit-content;margin-inline:auto;padding:6px 0 0}
-.lockup::before{
-  content:"";position:absolute;inset:-18% -14%;z-index:-1;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 50%, rgba(59,130,246,.42), rgba(59,130,246,0) 68%);
-  filter:blur(46px);
-}
-.hero-logo{width:min(560px,84vw);margin:0 auto;filter:drop-shadow(0 14px 44px rgba(4,16,43,.9))}
+.lockup{display:block;width:fit-content;margin-inline:auto}
+.hero-logo{width:min(448px,35vw);margin:0 auto;filter:drop-shadow(0 8px 28px rgba(2,8,23,.7))}
 .wordmark{
   display:flex;align-items:center;justify-content:center;gap:.16em;
   font-size:clamp(3rem,10.5vw,7.6rem);font-weight:800;line-height:.92;letter-spacing:-.02em;
@@ -191,42 +180,42 @@ header.nav{
   letter-spacing:.56em;text-indent:.56em;text-transform:uppercase;color:var(--ice-300);
 }
 .hero-h1{
-  margin-top:38px;font-size:clamp(1.5rem,4vw,2.6rem);font-weight:300;
-  letter-spacing:-.03em;color:var(--ice-100);
+  margin-top:32px;font-size:clamp(1.5rem,3.1vw,2.5rem);font-weight:300;line-height:1.16;
+  letter-spacing:-.03em;color:var(--ice-100);text-wrap:balance;
 }
 .hero-h1 b{font-weight:700;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-tag{
-  max-width:640px;margin:26px auto 0;font-size:clamp(.98rem,2.1vw,1.14rem);
-  font-weight:300;color:var(--ink-dim);line-height:1.68;
-}
-.hero-tag b{font-weight:600;color:var(--ice-100)}
-.follow-label{margin-top:34px;font-size:.74rem;font-weight:600;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--gold-300);scroll-margin-top:110px}
-.follow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:18px auto 0}
+.hero-date{margin-top:12px;font-size:1.02rem;font-weight:400;line-height:1.4;letter-spacing:.01em;color:var(--gold-300)}
+.follow-group{margin-top:44px;scroll-margin-top:36vh}
+.follow-label{font-size:.72rem;font-weight:600;line-height:1.4;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--gold-400)}
+.follow{display:flex;justify-content:center;gap:14px;margin-top:16px}
 .follow-btn{
-  display:flex;align-items:center;gap:15px;padding:16px 20px;border-radius:var(--r-md);text-align:left;
-  background:#fff;color:var(--navy-900);box-shadow:0 18px 44px -18px rgba(0,0,0,.8);
-  transition:transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s;
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  width:204px;height:56px;padding:0 16px;border-radius:12px;
+  background:#FBF7EF;color:var(--navy-900);
+  font-size:1rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 6px 18px -8px rgba(0,0,0,.5);
+  transition:transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s,background .25s;
 }
-.follow-btn:hover{transform:translateY(-3px);box-shadow:0 24px 54px -18px rgba(0,0,0,.95)}
+.follow-btn:hover{transform:translateY(-2px);background:#fff;box-shadow:0 12px 26px -10px rgba(0,0,0,.65)}
 .follow-btn:focus-visible{outline:3px solid var(--gold-400);outline-offset:3px}
-.follow-ico{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--c)}
-.follow-ico svg{width:26px;height:26px}
-.follow-txt{font-size:1.08rem;font-weight:700;letter-spacing:-.01em;line-height:1.25}
-.follow-txt small{display:block;font-size:.74rem;font-weight:500;letter-spacing:0;color:#4a5a7c}
-.follow-more{display:inline-block;margin-top:18px;font-size:.86rem;font-weight:500;color:var(--ice-200)}
-.follow-more:hover,.hero-guest a:hover{color:var(--gold-300)}
-.hero-guest{margin-top:26px;font-size:.92rem;font-weight:300;color:var(--ink-dim)}
-.hero-guest a{font-weight:600;color:var(--gold-300);white-space:nowrap}
+.follow-btn svg{flex:none;width:28px;height:28px}
+.follow-more{display:inline-block;margin-top:14px;padding:4px 8px;font-size:.86rem;font-weight:400;color:var(--ice-200);transition:color .2s}
+.follow-more:hover{color:var(--gold-300)}
 @media(max-width:1000px){
-  .hero{padding:44vw 0 72px}
+  .hero{display:block;min-height:0;padding:34vw 0 48px}
+  .hero-logo{width:min(448px,56vw)}
   .hero-bg img{height:auto;aspect-ratio:1932/1100}
-  .hero-bg::after{background:linear-gradient(180deg, rgba(2,8,23,.3) 0, rgba(2,8,23,.2) 26vw, rgba(3,12,33,1) 54vw)}
+  .hero-bg::after{background:linear-gradient(180deg, rgba(3,12,33,.08) 0, rgba(3,12,33,.14) 20vw, rgba(3,12,33,.8) 40vw, rgba(3,12,33,1) 54vw)}
 }
-@media(max-width:760px){
-  .hero-h1{margin-top:24px}
-  .follow-label{margin-top:26px}
-  .follow{grid-template-columns:1fr;max-width:380px;gap:11px;margin-top:14px}
-  .follow-btn{padding:12px 16px}
+@media(max-width:680px){
+  .hero{padding:31vw 0 30px}
+  .hero-logo{width:min(262px,70vw)}
+  .hero-h1{margin-top:18px}
+  .hero-date{margin-top:8px;font-size:.94rem}
+  .follow-group{margin-top:24px;scroll-margin-top:100px}
+  .follow{flex-direction:column;align-items:center;gap:10px;margin-top:12px}
+  .follow-btn{width:min(300px,100%);height:54px}
+  .follow-more{margin-top:10px;padding:8px 12px}
 }
 /* ============================================================
    LISTEN — platform links
@@ -592,31 +581,17 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:56px 0 46px;background
     </div>
 
     <h1 class="hero-h1">A podcast about what actually counts as <b>winning.</b></h1>
+    <p class="hero-date">Premieres January 5, 2027</p>
 
-    <div class="follow-label" id="follow">Follow the show</div>
-    <div class="follow">
-      <a class="follow-btn" href="https://podcasts.apple.com/us/podcast/rich-in-life/id6838388463" target="_blank" rel="noopener" style="--c:#9933CC">
-        <span class="follow-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 01-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 002.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-.776-.118-1.448-.008-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178.488.253.888.745 1.04 1.259.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z"/></svg></span>
-        <span class="follow-txt"><small>Watch &amp; listen</small>Apple Podcasts</span>
-      </a>
-      <a class="follow-btn" href="https://open.spotify.com/show/4x6KABenHONjacGfZtTiG7" target="_blank" rel="noopener" style="--c:#1ED760">
-        <span class="follow-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></span>
-        <span class="follow-txt"><small>Watch &amp; listen</small>Spotify</span>
-      </a>
-      <a class="follow-btn" href="https://www.youtube.com/channel/UCbIXv5BOMDvmTGBWgC_jr8Q" target="_blank" rel="noopener" style="--c:#FF0000">
-        <span class="follow-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span>
-        <span class="follow-txt"><small>Watch full episodes</small>YouTube</span>
-      </a>
+    <div class="follow-group" id="follow">
+      <div class="follow-label">Follow the show</div>
+      <div class="follow">
+        <a class="follow-btn" href="https://podcasts.apple.com/us/podcast/rich-in-life/id6838388463" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="apg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F452FF"/><stop offset="1" stop-color="#832BC1"/></linearGradient></defs><path fill="url(#apg)" d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.59.12 2.2.007 2.864a8.506 8.506 0 01-3.24 5.296c-.608.46-2.096 1.261-2.336 1.261-.088 0-.096-.091-.056-.46.072-.592.144-.715.48-.856.536-.224 1.448-.874 2.008-1.435a7.644 7.644 0 002.008-3.536c.208-.824.184-2.656-.048-3.504-.728-2.696-2.928-4.792-5.624-5.352-.784-.16-2.208-.16-3 0-2.728.56-4.984 2.76-5.672 5.528-.184.752-.184 2.584 0 3.336.456 1.832 1.64 3.512 3.192 4.512.304.2.672.408.824.472.336.144.408.264.472.856.04.36.03.464-.056.464-.056 0-.464-.176-.896-.384l-.04-.03c-2.472-1.216-4.056-3.274-4.632-6.012-.144-.706-.168-2.392-.03-3.04.36-1.74 1.048-3.1 2.192-4.304 1.648-1.737 3.768-2.656 6.128-2.656zm.134 2.81c.409.004.803.04 1.106.106 2.784.62 4.76 3.408 4.376 6.174-.152 1.114-.536 2.03-1.216 2.88-.336.43-1.152 1.15-1.296 1.15-.023 0-.048-.272-.048-.603v-.605l.416-.496c1.568-1.878 1.456-4.502-.256-6.224-.664-.67-1.432-1.064-2.424-1.246-.64-.118-.776-.118-1.448-.008-1.02.167-1.81.562-2.512 1.256-1.72 1.704-1.832 4.342-.264 6.222l.413.496v.608c0 .336-.027.608-.06.608-.03 0-.264-.16-.512-.36l-.034-.011c-.832-.664-1.568-1.842-1.872-2.997-.184-.698-.184-2.024.008-2.72.504-1.878 1.888-3.335 3.808-4.019.41-.145 1.133-.22 1.814-.211zm-.13 2.99c.31 0 .62.06.844.178.488.253.888.745 1.04 1.259.464 1.578-1.208 2.96-2.72 2.254h-.015c-.712-.331-1.096-.956-1.104-1.77 0-.733.408-1.371 1.112-1.745.224-.117.534-.176.844-.176zm-.011 4.728c.988-.004 1.706.349 1.97.97.198.464.124 1.932-.218 4.302-.232 1.656-.36 2.074-.68 2.356-.44.39-1.064.498-1.656.288h-.003c-.716-.257-.87-.605-1.164-2.644-.341-2.37-.416-3.838-.218-4.302.262-.616.974-.966 1.97-.97z"/></svg>Apple Podcasts</a>
+        <a class="follow-btn" href="https://open.spotify.com/show/4x6KABenHONjacGfZtTiG7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#1ED760" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify</a>
+        <a class="follow-btn" href="https://www.youtube.com/channel/UCbIXv5BOMDvmTGBWgC_jr8Q" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+      </div>
+      <a class="follow-more" href="#listen">More listening options ↓</a>
     </div>
-    <a class="follow-more" href="#listen">More podcast apps ↓</a>
-
-    <p class="hero-tag">
-      Most interviews stop at the resume. <b>Rich in Life goes further.</b> Every guest gets a real
-      conversation, not a highlight reel — past the achievement story into the character behind it.
-    </p>
-
-    <div class="hero-badge"><span class="pulse"></span> Season One — Premieres January 5, 2027</div>
-    <p class="hero-guest">Interested in being on the show? <a href="#contact">Become a guest →</a></p>
   </div>
 </section>
 
@@ -658,7 +633,7 @@ footer{border-top:1px solid rgba(255,255,255,.07);padding:56px 0 46px;background
       <div class="eyebrow">The Show</div>
       <h2>What does it actually mean to be rich, <span class="gold-text">once money is off the table?</span></h2>
       <p>Hosted by Chris Ehrenfeld, Rich in Life sits down with entrepreneurs, athletes, and people who've built something extraordinary — not just to talk about how they got there, but to ask a harder question.</p>
-      <p>Every guest gets a real conversation, not a highlight reel. We go past the achievement story into the character behind it. What made you who you are. What you'd tell yourself at 80, looking back, if the version of "proud" had nothing to do with your bank account.</p>
+      <p>Most interviews stop at the resume. <b>Rich in Life goes further.</b> Every guest gets a real conversation, not a highlight reel. We go past the achievement story into the character behind it. What made you who you are. What you'd tell yourself at 80, looking back, if the version of "proud" had nothing to do with your bank account.</p>
     </div>
     <div class="show-photo rv">
       <img src="guest-antonio-show.jpg" alt="Antonio McBroom and Chris Ehrenfeld recording the Rich in Life Podcast" loading="lazy" style="object-position:50% 15%">
